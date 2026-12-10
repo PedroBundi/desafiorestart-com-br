@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Otimização de carregamento (VTurb) -->
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/99fa8366-7dc6-4c38-b925-03c47df2bbc0/players/6b19d6fe3e3adbcd610cd7df/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="preload" href="https://cdn.converteai.net/99fa8366-7dc6-4c38-b925-03c47df2bbc0/6b19ce2b3e3adbcd610cd21c/main.m3u8" as="fetch">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://license.vturb.com">
+
 <title>Protocolo Restart | Acesso imediato</title>
 <meta name="description" content="Conheça o Protocolo Restart e acesse o método completo com bônus, cardápios e orientação prática para sua rotina.">
-<meta name="robots" content="max-image-preview:large">
 <meta property="og:title" content="Protocolo Restart">
 <meta property="og:description" content="Acesse o Protocolo Restart com bônus exclusivos e início imediato.">
 <meta property="og:type" content="website">
@@ -21,8 +30,6 @@ fbq('track','PageView');
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@500&display=swap">
-<link rel="dns-prefetch" href="https://scripts.converteai.net">
-<link rel="dns-prefetch" href="https://cdn.converteai.net">
 
 <style>
 *{box-sizing:border-box}
@@ -49,9 +56,9 @@ footer strong.links{color:#000}
 
 <main class="hero">
   <div class="video">
-    <vturb-smartplayer id="ab-69c415e9f5a026a3bac301fc" style="display:block;margin:0 auto;width:100%"></vturb-smartplayer>
+    <vturb-smartplayer id="vid-6b19d6fe3e3adbcd610cd7df" style="display:block;margin:0 auto;width:100%;max-width:400px"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:178.05555555555554% 0 0;z-index:0;background-color:black"></div></vturb-smartplayer>
   </div>
-  <a class="cta esconder smartplayer-click-event" href="https://pay.meurestart.com/pay/protocolo-restart-cademi">QUERO ACESSO IMEDIATO!</a>
+  <a class="cta esconder smartplayer-click-event" href="https://kubopay.online/checkout/protoco-reset-235192">QUERO ACESSO IMEDIATO!</a>
 </main>
 
 <footer>
@@ -62,29 +69,28 @@ footer strong.links{color:#000}
 </footer>
 
 <script>
-// Mostra o botão no momento da oferta (23:51) e marca o link com a versão do vídeo
-var listPitch = {
-  '69c4102f90ee0eaa953d48a6': { delay: 1431, utm: 'utm_content=vsl01' },
-  '69c40e10717734693ca14dad': { delay: 1431, utm: 'utm_content=vsl02' }
-};
-var alreadyInitialized = false;
+// Mostra o botão no momento da oferta (23:30 = 1410 s) e marca o link de checkout
+var PLAYER_ID = '6b19d6fe3e3adbcd610cd7df';
+var OFFER_DELAY = 1410;
+var UTM = 'utm_content=vsl01';
+var initialized = false;
 function updateLinksWithUTM(utm) {
-  document.querySelectorAll('a[href]:not([href*="#"])').forEach(function (link) {
-    if (link.href.indexOf(utm) === -1) link.href = link.href.split('?')[0] + '?' + utm;
+  document.querySelectorAll('a.cta').forEach(function (link) {
+    if (link.href.indexOf(utm) === -1) link.href += (link.href.indexOf('?') === -1 ? '?' : '&') + utm;
   });
 }
 document.addEventListener('player:ready', function (event) {
-  if (alreadyInitialized) return;
+  if (initialized) return;
   var detail = event.detail || {};
   var config = detail.config || {};
+  var id = String(config.id || '').replace(/^vid-/, '');
+  if (id && id !== PLAYER_ID) return;
   var player = detail.player || document.querySelector('vturb-smartplayer');
-  var pitch = listPitch[config.id];
-  if (!pitch) return;
-  alreadyInitialized = true;
-  player.displayHiddenElements(pitch.delay, ['.esconder'], { persist: true });
-  updateLinksWithUTM(pitch.utm);
+  initialized = true;
+  player.displayHiddenElements(OFFER_DELAY, ['.esconder'], { persist: true });
+  updateLinksWithUTM(UTM);
 });
 </script>
-<script async src="https://scripts.converteai.net/a0a6e1c1-8d32-40e0-89b5-0ca35553590e/ab-test/69c415e9f5a026a3bac301fc/player.js"></script>
+<script async src="https://scripts.converteai.net/99fa8366-7dc6-4c38-b925-03c47df2bbc0/players/6b19d6fe3e3adbcd610cd7df/v4/player.js"></script>
 </body>
 </html>
